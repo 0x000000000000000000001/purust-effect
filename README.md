@@ -16,14 +16,10 @@ spago install effect
 
 ### Rust tests
 
-Run `bin/test -c` from this package. The Bash runner rebuilds the sibling
-`purust` compiler, clears this package's caches, generates fresh TAST and Rust,
-then compiles and runs the tests with Cargo. `bin/test` skips the compiler
-rebuild but still regenerates the test output. The sibling TAST-enabled
-PureScript fork is selected automatically; `PURS=/path/to/purs` overrides it.
-
-Both builds use Spago installed in the sibling compiler's `node_modules`
-by `npm install`, so an older global or ancestor installation cannot take over.
+Run `./bin/test` from this package to compile and run the PureScript and Rust
+FFI test suite with `purust` and Cargo. Pass `-c` (`./bin/test -c`) to clear
+this package's `.spago` and `.cache` first, or set `PURUST_BIN=/path/to/purust`
+to select another compiler binary.
 
 The suite covers `Effect` and `Effect.Class`: 17 checks verify `pure`, `bind`,
 mapping and application, sequencing, Semigroup/Monoid instances, polymorphic
@@ -33,10 +29,9 @@ no effects, then executes the same action twice and checks its trace and
 result. Three separate processes verify that failures stop bind continuations
 and subsequent `forE` iterations.
 
-In addition, `Test.RefIntegration` retains the complete four-test suite from
-`gopurs-effect`, with the same bodies and assertions: `forE`, `foreachE`,
-`whileE` and `untilE` create, update and read real `Effect.Ref` values from
-the sibling `purust-refs` package. The original 17 checks keep their test-only
+In addition, `Test.RefIntegration` runs the four loop integration tests with
+real `Effect.Ref` values from the sibling `purust-refs` package (`forE`,
+`foreachE`, `whileE`, and `untilE`). The original 17 checks keep their test-only
 Rust probe so they can also verify exact traces and action replay.
 
 `Test.Adapters` adds 23 checks, also replayed twice. All ten `EffectFn`
